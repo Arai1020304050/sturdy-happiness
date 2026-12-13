@@ -267,6 +267,22 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+      .link-fallback {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-top: 24px;
+      }
+      .link-fallback a {
+        display: inline-block;
+        padding: 7px 10px;
+        border: 1px solid #aebdaf;
+        border-radius: 999px;
+        color: var(--green-dark);
+        font-size: 11px;
+        text-decoration: none;
+      }
+      .link-fallback a:hover { background: var(--mint); }
   </style>
 </head>
 <body>
@@ -343,6 +359,17 @@
             <h2 class="section-title">船橋の、好きなところ。</h2>
           </div>
           <p class="heading-note">全12スポット。まちの表情を、気ままにめぐろう。</p>
+        </div>
+        <div class="link-fallback" aria-label="公式サイト一覧">
+          <a href="https://www.park-funabashi.or.jp/and/" rel="noopener">アンデルセン公園</a>
+          <a href="https://mitsui-shopping-park.com/lalaport/tokyo-bay/" rel="noopener">ららぽーとTOKYO-BAY</a>
+          <a href="https://www.sambanze.jp/" rel="noopener">三番瀬環境学習館</a>
+          <a href="https://funabashidaijingu.or.jp/" rel="noopener">船橋大神宮</a>
+          <a href="https://www.park-funabashi.or.jp/fp_kouen/" rel="noopener">船橋公園</a>
+          <a href="https://www.city.funabashi.lg.jp/kankou/0004/index.html" rel="noopener">船橋市観光案内</a>
+          <a href="https://www.f-keiba.com/" rel="noopener">船橋競馬場</a>
+          <a href="https://jefunited.co.jp/" rel="noopener">ジェフ千葉</a>
+          <a href="https://mitsui-shopping-park.com/lalaport/south-funabashi/" rel="noopener">ららテラス南船橋</a>
         </div>
         <div class="feature-grid">
           <a class="feature-card" href="https://www.park-funabashi.or.jp/and/" aria-label="ふなばしアンデルセン公園の公式サイト">
@@ -645,5 +672,13 @@
       <p class="copyright">このページのイラストは、AIで生成したオリジナルSVGです。外部の画像素材は使用していません。&copy; 2026 ふなばし日和</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll("a.feature-card").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.location.assign(card.href);
+      });
+    });
+  </script>
 </body>
 </html>
