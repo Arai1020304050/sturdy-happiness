@@ -111,12 +111,16 @@
       display: flex;
       min-height: 390px;
       flex-direction: column;
+      padding: 0;
       border: 1px solid var(--line);
       border-radius: 5px;
       background: white;
       color: inherit;
+      font: inherit;
+      text-align: left;
       text-decoration: none;
       transition: transform .18s ease, box-shadow .18s ease;
+      cursor: pointer;
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(32,57,54,.10); }
     .art {
@@ -135,6 +139,32 @@
     .card h3 { margin: 6px 0 8px; font-family: "Yu Mincho", serif; font-size: 20px; }
     .card p { margin: 0; color: var(--muted); font-size: 12px; }
     .visit { display: block; margin-top: 14px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .site-dialog {
+      width: min(1120px, calc(100% - 32px));
+      max-width: none;
+      max-height: calc(100% - 32px);
+      padding: 24px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .site-dialog::backdrop { background: rgba(18, 35, 32, .72); }
+    .dialog-header { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+    .dialog-header h2 { margin: 4px 0 0; font-size: 26px; }
+    .dialog-close {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    .embed-note, .embed-fallback { color: var(--muted); font-size: 12px; }
+    .site-frame { height: min(68vh, 720px); overflow: hidden; border: 1px solid var(--line); background: white; }
+    .site-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
     .official { padding: 72px 0; }
     .official-box {
@@ -147,13 +177,19 @@
     }
     .official h2 { margin-top: 8px; }
     .official-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .official-list a {
+    .official-list button {
       padding: 12px 14px;
+      border: 0;
       border-bottom: 1px solid #bccbbd;
+      color: inherit;
+      background: transparent;
+      font: inherit;
       font-size: 12px;
+      text-align: left;
       text-decoration: none;
+      cursor: pointer;
     }
-    .official-list a:hover { color: var(--green); border-color: var(--green); }
+    .official-list button:hover { color: var(--green); border-color: var(--green); }
 
     footer { padding: 28px 0; background: #274f43; color: white; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 11px; }
@@ -174,6 +210,9 @@
       .card { min-height: 0; }
       .official-box { grid-template-columns: 1fr; gap: 20px; padding: 28px 22px; }
       .official-list { grid-template-columns: 1fr; }
+      .site-dialog { padding: 18px; }
+      .site-frame { height: 65vh; }
+      .dialog-header h2 { font-size: 21px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
   </style>
@@ -213,78 +252,78 @@
           <div class="count">8スポット</div>
         </div>
         <div class="grid">
-          <a class="card" href="https://www.park-funabashi.or.jp/">
+          <button class="card" type="button" data-site-url="https://www.park-funabashi.or.jp/" data-title="ふなばしアンデルセン公園" data-summary="季節ごとの花や自然、広い園内で散策やレジャーを楽しめます。">
             <div class="art" aria-hidden="true">🌳</div>
             <div class="card-body">
               <div class="card-category">PARK</div>
               <h3>ふなばしアンデルセン公園</h3>
               <p>季節ごとの自然や広い園内で、気軽に散策を楽しめます。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://mitsui-shopping-park.com/lalaport/tokyo-bay/">
+          </button>
+          <button class="card" type="button" data-site-url="https://mitsui-shopping-park.com/lalaport/tokyo-bay/" data-title="ららぽーとTOKYO-BAY" data-summary="ショッピング、食事、映画や遊びをまとめて楽しめる大型商業施設です。">
             <div class="art" aria-hidden="true">🛍</div>
             <div class="card-body">
               <div class="card-category">SHOPPING</div>
               <h3>ららぽーとTOKYO-BAY</h3>
               <p>ショッピング、食事、映画や遊びをまとめて楽しめます。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://www.sambanze.jp/">
+          </button>
+          <button class="card" type="button" data-site-url="https://www.sambanze.jp/" data-title="ふなばし三番瀬環境学習館" data-summary="東京湾の自然や干潟の生きものを学べる環境施設です。">
             <div class="art" aria-hidden="true">🌊</div>
             <div class="card-body">
               <div class="card-category">NATURE</div>
               <h3>ふなばし三番瀬環境学習館</h3>
               <p>東京湾の自然や干潟の生きものを学べる環境施設です。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="http://www.oohijinja.jp/">
+          </button>
+          <button class="card" type="button" data-site-url="http://www.oohijinja.jp/" data-title="船橋大神宮" data-summary="祭りや初詣で親しまれる、船橋の代表的な神社です。">
             <div class="art" aria-hidden="true">⛩</div>
             <div class="card-body">
               <div class="card-category">HISTORY</div>
               <h3>船橋大神宮</h3>
               <p>祭りや初詣で親しまれる、船橋の代表的な神社です。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://www.park-funabashi.or.jp/">
+          </button>
+          <button class="card" type="button" data-site-url="https://www.park-funabashi.or.jp/" data-title="船橋公園" data-summary="船橋市内の公園情報を、船橋公園協会の公式サイトで確認できます。">
             <div class="art" aria-hidden="true">🍃</div>
             <div class="card-body">
               <div class="card-category">PARK</div>
               <h3>船橋公園</h3>
               <p>芝生や木立に囲まれ、市街地から気軽に訪れられる公園です。</p>
-              <span class="visit">公園協会を開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://www.f-keiba.com/">
+          </button>
+          <button class="card" type="button" data-site-url="https://www.f-keiba.com/" data-title="船橋競馬場" data-summary="レース情報や開催日、場内施設について公式サイトで確認できます。">
             <div class="art" aria-hidden="true">🏇</div>
             <div class="card-body">
               <div class="card-category">SPORTS</div>
               <h3>船橋競馬場</h3>
               <p>レース観戦や場内グルメを楽しめるスポーツ施設です。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://jefunited.co.jp/">
+          </button>
+          <button class="card" type="button" data-site-url="https://jefunited.co.jp/" data-title="ジェフユナイテッド千葉" data-summary="試合日程やチケット、クラブのお知らせを公式サイトで確認できます。">
             <div class="art" aria-hidden="true">⚽</div>
             <div class="card-body">
               <div class="card-category">SPORTS</div>
               <h3>ジェフユナイテッド千葉</h3>
               <p>フクダ電子アリーナで行われる試合やクラブイベントを紹介します。</p>
-              <span class="visit">公式サイトを開く ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
-          <a class="card" href="https://www.google.com/search?q=%E8%88%B9%E6%A9%8B%E5%B8%82%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88">
+          </button>
+          <button class="card" type="button" data-site-url="https://www.city.funabashi.lg.jp/" data-title="船橋市観光案内" data-summary="船橋市の公式情報や観光案内を確認できます。">
             <div class="art" aria-hidden="true">🗺</div>
             <div class="card-body">
               <div class="card-category">CITY GUIDE</div>
               <h3>船橋市観光案内</h3>
               <p>歴史、自然、祭り、まち歩きなど船橋の見どころを探せます。</p>
-              <span class="visit">船橋市の公式情報を探す ↗</span>
+              <span class="visit">このページ内で見る ↓</span>
             </div>
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -296,22 +335,61 @@
           <h2>公式サイト一覧</h2>
         </div>
         <div class="official-list">
-          <a href="https://www.google.com/search?q=%E8%88%B9%E6%A9%8B%E5%B8%82%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88">船橋市公式情報を検索 ↗</a>
-          <a href="https://www.park-funabashi.or.jp/">船橋公園協会 ↗</a>
-          <a href="https://www.sambanze.jp/">三番瀬環境学習館 ↗</a>
-          <a href="https://mitsui-shopping-park.com/lalaport/tokyo-bay/">ららぽーとTOKYO-BAY ↗</a>
-          <a href="https://www.f-keiba.com/">船橋競馬場 ↗</a>
-          <a href="https://jefunited.co.jp/">ジェフユナイテッド千葉 ↗</a>
+          <button type="button" data-site-url="https://www.city.funabashi.lg.jp/" data-title="船橋市公式サイト" data-summary="船橋市の公式情報を確認できます。">船橋市公式サイト ↓</button>
+          <button type="button" data-site-url="https://www.park-funabashi.or.jp/" data-title="船橋公園協会" data-summary="船橋市内の公園情報を確認できます。">船橋公園協会 ↓</button>
+          <button type="button" data-site-url="https://www.sambanze.jp/" data-title="ふなばし三番瀬環境学習館" data-summary="三番瀬の展示やイベント情報を確認できます。">三番瀬環境学習館 ↓</button>
+          <button type="button" data-site-url="https://mitsui-shopping-park.com/lalaport/tokyo-bay/" data-title="ららぽーとTOKYO-BAY" data-summary="営業時間や店舗、イベント情報を確認できます。">ららぽーとTOKYO-BAY ↓</button>
+          <button type="button" data-site-url="https://www.f-keiba.com/" data-title="船橋競馬場" data-summary="開催日程やレース情報を確認できます。">船橋競馬場 ↓</button>
+          <button type="button" data-site-url="https://jefunited.co.jp/" data-title="ジェフユナイテッド千葉" data-summary="試合日程やチケット情報を確認できます。">ジェフユナイテッド千葉 ↓</button>
         </div>
       </div>
     </section>
   </main>
 
+  <dialog class="site-dialog" id="site-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <div class="label">OFFICIAL SITE · ON THIS PAGE</div>
+        <h2 id="dialog-title"></h2>
+      </div>
+      <button class="dialog-close" id="dialog-close" type="button">閉じる ×</button>
+    </div>
+    <p class="embed-note">公式サイトをこのページ内に表示しています。サイト側の設定により埋め込みが制限されている場合は表示されないことがあります。</p>
+    <div class="site-frame">
+      <iframe id="site-frame" title="公式サイト" allow="fullscreen"></iframe>
+    </div>
+    <p class="embed-fallback" id="dialog-summary"></p>
+  </dialog>
+
   <footer>
     <div class="wrap footer-inner">
       <span>ふなばし日和</span>
-      <a href="https://www.google.com/search?q=%E8%88%B9%E6%A9%8B%E5%B8%82%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88">船橋市公式情報を検索</a>
+      <span>船橋のまちを、あなたらしいペースで。</span>
     </div>
   </footer>
+  <script>
+    const siteDialog = document.querySelector("#site-dialog");
+    const siteFrame = document.querySelector("#site-frame");
+    const dialogTitle = document.querySelector("#dialog-title");
+    const dialogSummary = document.querySelector("#dialog-summary");
+
+    document.querySelectorAll("[data-site-url]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        dialogTitle.textContent = trigger.dataset.title;
+        dialogSummary.textContent = trigger.dataset.summary;
+        siteFrame.title = `${trigger.dataset.title} 公式サイト`;
+        siteFrame.src = trigger.dataset.siteUrl;
+        siteDialog.showModal();
+      });
+    });
+
+    document.querySelector("#dialog-close").addEventListener("click", () => {
+      siteDialog.close();
+    });
+
+    siteDialog.addEventListener("close", () => {
+      siteFrame.src = "about:blank";
+    });
+  </script>
 </body>
 </html>
