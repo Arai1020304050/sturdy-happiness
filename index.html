@@ -163,6 +163,8 @@
       cursor: pointer;
     }
     .embed-note, .embed-fallback { color: var(--muted); font-size: 12px; }
+    .embed-fallback { margin: 14px 0; padding: 14px 16px; border-radius: 4px; background: #e7eddf; }
+    .embed-fallback strong { display: block; margin-bottom: 4px; color: var(--green); }
     .site-frame { height: min(68vh, 720px); overflow: hidden; border: 1px solid var(--line); background: white; }
     .site-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 
@@ -354,11 +356,11 @@
       </div>
       <button class="dialog-close" id="dialog-close" type="button">閉じる ×</button>
     </div>
-    <p class="embed-note">公式サイトをこのページ内に表示しています。サイト側の設定により埋め込みが制限されている場合は表示されないことがあります。</p>
+    <p class="embed-note" id="embed-note">公式サイトをこのページ内に表示しています。サイト側の設定により埋め込みが制限されている場合は表示されないことがあります。</p>
+    <div class="embed-fallback" id="dialog-summary"></div>
     <div class="site-frame">
       <iframe id="site-frame" title="公式サイト" allow="fullscreen"></iframe>
     </div>
-    <p class="embed-fallback" id="dialog-summary"></p>
   </dialog>
 
   <footer>
@@ -372,13 +374,23 @@
     const siteFrame = document.querySelector("#site-frame");
     const dialogTitle = document.querySelector("#dialog-title");
     const dialogSummary = document.querySelector("#dialog-summary");
+    const embedNote = document.querySelector("#embed-note");
 
     document.querySelectorAll("[data-site-url]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         dialogTitle.textContent = trigger.dataset.title;
-        dialogSummary.textContent = trigger.dataset.summary;
+        dialogSummary.replaceChildren();
+        const summaryTitle = document.createElement("strong");
+        summaryTitle.textContent = `${trigger.dataset.title}について`;
+        dialogSummary.append(summaryTitle, document.createTextNode(trigger.dataset.summary));
         siteFrame.title = `${trigger.dataset.title} 公式サイト`;
-        siteFrame.src = trigger.dataset.siteUrl;
+        const siteUrl = new URL(trigger.dataset.siteUrl);
+        const canEmbed = siteUrl.protocol === "https:";
+        siteFrame.hidden = !canEmbed;
+        embedNote.textContent = canEmbed
+          ? "公式サイトをこのページ内に表示しています。サイト側が埋め込みを禁止している場合、概要を上に表示します。"
+          : "この公式サイトはHTTP接続のため、安全なページ内表示ができません。外部へ移動せず、概要を表示しています。";
+        siteFrame.src = canEmbed ? siteUrl.href : "about:blank";
         siteDialog.showModal();
       });
     });
@@ -389,6 +401,7 @@
 
     siteDialog.addEventListener("close", () => {
       siteFrame.src = "about:blank";
+      siteFrame.hidden = false;
     });
   </script>
 </body>
